@@ -7,8 +7,11 @@
         <router-link to="/admin" class="nav-item" :class="{ active: $route.path === '/admin' }">
           📊 控制台
         </router-link>
-        <router-link to="/admin/articles" class="nav-item" :class="{ active: $route.path.includes('/admin/articles') }">
+        <router-link to="/admin/articles" class="nav-item" :class="{ active: $route.path.includes('/admin/articles') || $route.path.includes('/admin/article') }">
           📝 文章管理
+        </router-link>
+        <router-link to="/admin/images" class="nav-item" :class="{ active: $route.path.includes('/admin/images') }">
+          🖼️ 图片管理
         </router-link>
         <router-link to="/" class="nav-item">
           ← 返回首页
@@ -53,6 +56,7 @@ function logout() {
   padding: 20px;
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
 
   .logo {
     font-size: 20px;
@@ -121,5 +125,6 @@ function logout() {
   flex: 1;
   padding: 20px;
   overflow-y: auto;
+  min-width: 0;
 }
 </style>

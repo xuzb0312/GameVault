@@ -24,13 +24,29 @@ public class GameArticleController {
     public ResponseEntity<ApiResponse<Map<String, Object>>> getArticles(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
-            @RequestParam(required = false) String category) {
+            @RequestParam(required = false) String category,
+            @RequestParam(required = false) Boolean published,
+            @RequestParam(defaultValue = "false") boolean includeAll) {
         
         Page<GameArticle> articles;
-        if (category != null && !category.isEmpty()) {
-            articles = gameArticleService.getArticlesByCategory(category, page, size);
+        
+        // includeAll=true returns all articles regardless of published status (for admin)
+        // published parameter filters by status when specified
+        
+        if (includeAll) {
+          articles = gameArticleService.getAllArticles(page, size);
+        } else if (category != null && !category.isEmpty()) {
+            if (published != null) {
+                articles = gameArticleService.getArticlesByCategoryAndPublished(category, published, page, size);
+            } else {
+                articles = gameArticleService.getArticlesByCategory(category, page, size);
+            }
         } else {
-            articles = gameArticleService.getPublishedArticles(page, size);
+            if (published != null) {
+                articles = gameArticleService.getArticlesByPublished(published, page, size);
+            } else {
+                articles = gameArticleService.getPublishedArticles(page, size);
+            }
         }
         
         Map<String, Object> data = new HashMap<>();

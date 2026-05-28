@@ -35,25 +35,34 @@ const routes = [
     path: '/admin',
     name: 'Admin',
     component: () => import('../views/admin/Index.vue'),
-    meta: { requiresAdmin: true }
-  },
-  {
-    path: '/admin/articles',
-    name: 'AdminArticles',
-    component: () => import('../views/admin/Articles.vue'),
-    meta: { requiresAdmin: true }
-  },
-  {
-    path: '/admin/article/new',
-    name: 'AdminArticleNew',
-    component: () => import('../views/admin/ArticleEdit.vue'),
-    meta: { requiresAdmin: true }
-  },
-  {
-    path: '/admin/article/edit/:id',
-    name: 'AdminArticleEdit',
-    component: () => import('../views/admin/ArticleEdit.vue'),
-    meta: { requiresAdmin: true }
+    meta: { requiresAdmin: true },
+    children: [
+      {
+        path: '',
+        name: 'AdminDashboard',
+        component: () => import('../views/admin/Dashboard.vue')
+      },
+      {
+        path: 'articles',
+        name: 'AdminArticles',
+        component: () => import('../views/admin/Articles.vue')
+      },
+      {
+        path: 'images',
+        name: 'AdminImages',
+        component: () => import('../views/admin/Images.vue')
+      },
+      {
+        path: 'article/new',
+        name: 'AdminArticleNew',
+        component: () => import('../views/admin/ArticleEdit.vue')
+      },
+      {
+        path: 'article/edit/:id',
+        name: 'AdminArticleEdit',
+        component: () => import('../views/admin/ArticleEdit.vue')
+      }
+    ]
   }
 ]
 

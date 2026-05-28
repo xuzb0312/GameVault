@@ -22,8 +22,20 @@ public class GameArticleService {
         return gameArticleRepository.findByPublishedTrue(PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt")));
     }
 
+    public Page<GameArticle> getAllArticles(int page, int size) {
+        return gameArticleRepository.findAll(PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt")));
+    }
+
     public Page<GameArticle> getArticlesByCategory(String category, int page, int size) {
         return gameArticleRepository.findByPublishedTrueAndCategory(category, PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt")));
+    }
+
+    public Page<GameArticle> getArticlesByCategoryAndPublished(String category, boolean published, int page, int size) {
+        return gameArticleRepository.findByCategoryAndPublished(category, published, PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt")));
+    }
+
+    public Page<GameArticle> getArticlesByPublished(boolean published, int page, int size) {
+        return gameArticleRepository.findByPublished(published, PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt")));
     }
 
     public GameArticle getArticleById(Long id) {

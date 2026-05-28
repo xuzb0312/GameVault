@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/admin")
@@ -33,7 +34,7 @@ public class AdminController {
             map.put("enabled", u.getEnabled());
             map.put("createdAt", u.getCreatedAt());
             return map;
-        }).toList();
+        }).collect(Collectors.toList());
         return ResponseEntity.ok(ApiResponse.success(data));
     }
 

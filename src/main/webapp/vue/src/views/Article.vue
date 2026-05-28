@@ -38,10 +38,6 @@
           </div>
         </div>
 
-        <div class="article-cover" v-if="article.coverImage">
-          <img :src="article.coverImage" :alt="article.title">
-        </div>
-
         <div class="article-body" v-html="renderedContent"></div>
 
         <div class="download-section" v-if="showDownloadLink">
@@ -87,6 +83,20 @@ function loadArticle() {
   })
 }
 
+function getFullUrl(path) {
+  if (!path) return ''
+  if (path.startsWith('http')) return path
+  // 兼容完整URL格式（http://localhost:8080/api/uploads/xxx.png）
+  if (path.includes('://') && path.includes('/uploads/')) {
+    return path
+  }
+  // 避免重复拼接：/api/uploads/xxx.png -> http://localhost:8080/api/uploads/xxx.png
+  if (path.startsWith('/api/uploads/')) {
+    return `http://localhost:8080${path}`
+  }
+  return `http://localhost:8080/api${path}`
+}
+
 const showDownloadLink = computed(() => {
   if (!article.value?.downloadLink) return false
   if (!article.value?.requireVIP) return true
@@ -103,7 +113,7 @@ const renderedContent = computed(() => {
   content = content.replace(/^# (.*)/gm, '<h1>$1</h1>')
   content = content.replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>')
   content = content.replace(/`([^`]+)`/g, '<code>$1</code>')
-  content = content.replace(/!\[(.*?)\]\((.*?)\)/g, '<img src="$2" alt="$1" style="max-width:100%">')
+  content = content.replace(/!\[(.*?)\]\((.*?)\)/g, (match, alt, src) => `<img src="${getFullUrl(src)}" alt="${alt}" style="max-width:100%">`)
   content = content.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2">$1</a>')
   content = content.replace(/^- (.*)/gm, '<li>$1</li>')
   content = content.replace(/\n/g, '<br>')

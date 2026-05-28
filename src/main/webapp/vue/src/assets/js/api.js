@@ -45,5 +45,23 @@ export default {
   },
   deleteArticle(id) {
     return api.delete(`/articles/${id}`)
+  },
+  
+  // File upload
+  uploadImage(file) {
+    const formData = new FormData()
+    formData.append('image', file)
+    return api.post('/upload/image', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    })
+  },
+  getUploadedImages() {
+    return api.get('/upload/images')
+  },
+  getUsedImages() {
+    return api.get('/upload/images/used')
+  },
+  deleteImage(filename) {
+    return api.delete(`/upload/images/${filename}`)
   }
 }

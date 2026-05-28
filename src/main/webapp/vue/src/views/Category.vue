@@ -31,7 +31,7 @@
 
         <div class="article-grid" v-if="articles.length">
           <div v-for="article in articles" :key="article.id" class="article-card" @click="goToArticle(article.id)">
-            <div class="card-cover" :style="{ backgroundImage: 'url(' + (article.coverImage || '/images/default.jpg') + ')' }">
+            <div class="card-cover" :style="{ backgroundImage: 'url(' + getFullUrl(article.coverImage) + ')' }">
               <span v-if="article.requireVIP" class="vip-tag">VIP</span>
               <span class="free-tag" v-else>免费</span>
             </div>
@@ -122,6 +122,14 @@ function logout() {
   localStorage.removeItem('token')
   localStorage.removeItem('username')
   window.location.href = '/'
+}
+
+function getFullUrl(path) {
+  if (!path) return '/images/default.jpg'
+  if (path.startsWith('http')) return path
+  if (path.includes('://') && path.includes('/uploads/')) return path
+  if (path.startsWith('/api/uploads/')) return `http://localhost:8080${path}`
+  return `http://localhost:8080/api${path}`
 }
 </script>
 

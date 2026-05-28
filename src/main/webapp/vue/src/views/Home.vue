@@ -35,7 +35,7 @@
           </div>
           <div class="featured-grid">
             <div v-for="article in featuredArticles" :key="article.id" class="featured-item" @click="goToArticle(article.id)">
-              <div class="featured-cover" :style="{ backgroundImage: 'url(' + (article.coverImage || '/images/default.jpg') + ')' }">
+              <div class="featured-cover" :style="{ backgroundImage: 'url(' + getFullUrl(article.coverImage) + ')' }">
                 <span v-if="article.requireVIP" class="vip-tag">VIP</span>
                 <span class="free-tag" v-else>免费</span>
               </div>
@@ -61,7 +61,7 @@
           </div>
           <div class="article-list">
             <div v-for="article in articles" :key="article.id" class="article-item" @click="goToArticle(article.id)">
-              <div class="article-cover" :style="{ backgroundImage: 'url(' + (article.coverImage || '/images/default.jpg') + ')' }">
+              <div class="article-cover" :style="{ backgroundImage: 'url(' + getFullUrl(article.coverImage) + ')' }">
                 <span v-if="article.requireVIP" class="vip-tag">VIP</span>
               </div>
               <div class="article-info">
@@ -182,6 +182,14 @@ function logout() {
   localStorage.removeItem('username')
   isLoggedIn.value = false
   window.location.href = '/'
+}
+
+function getFullUrl(path) {
+  if (!path) return '/images/default.jpg'
+  if (path.startsWith('http')) return path
+  if (path.includes('://') && path.includes('/uploads/')) return path
+  if (path.startsWith('/api/uploads/')) return `http://localhost:8080${path}`
+  return `http://localhost:8080/api${path}`
 }
 </script>
 

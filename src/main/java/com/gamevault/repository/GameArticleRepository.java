@@ -12,6 +12,8 @@ import java.util.List;
 public interface GameArticleRepository extends JpaRepository<GameArticle, Long> {
     Page<GameArticle> findByPublishedTrue(Pageable pageable);
     Page<GameArticle> findByPublishedTrueAndCategory(String category, Pageable pageable);
+    Page<GameArticle> findByCategoryAndPublished(String category, boolean published, Pageable pageable);
+    Page<GameArticle> findByPublished(boolean published, Pageable pageable);
     List<GameArticle> findByPublishedTrueAndRequireVIPFalseOrderByCreatedAtDesc();
     Page<GameArticle> findByTitleContainingIgnoreCaseAndPublishedTrue(String title, Pageable pageable);
 }
